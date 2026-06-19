@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Internship Weekly Report Automation System</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body>
+    <div class="background-decor">
+        <div class="blur-circle circle-1"></div>
+        <div class="blur-circle circle-2"></div>
+    </div>
+
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <i class="fa-solid fa-file-word icon-glow"></i>
+                <span>AutoDoc <span class="accent-text">AI</span></span>
+            </div>
+            <div class="subtitle">Weekly Report Automation</div>
+        </div>
+    </header>
+
+    <main class="main-container">
+        <!-- Progress Stepper -->
+        <div class="stepper">
+            <div class="step-node active" id="step-node-1">
+                <div class="step-circle"><i class="fa-solid fa-user-gear"></i></div>
+                <div class="step-label">1. Setup Profile</div>
+            </div>
+            <div class="step-line" id="step-line-1"></div>
+            <div class="step-node" id="step-node-2">
+                <div class="step-circle"><i class="fa-solid fa-keyboard"></i></div>
+                <div class="step-label">2. Input History</div>
+            </div>
+            <div class="step-line" id="step-line-2"></div>
+            <div class="step-node" id="step-node-3">
+                <div class="step-circle"><i class="fa-solid fa-list-check"></i></div>
+                <div class="step-label">3. Review & Edit</div>
+            </div>
+            <div class="step-line" id="step-line-3"></div>
+            <div class="step-node" id="step-node-4">
+                <div class="step-circle"><i class="fa-solid fa-circle-down"></i></div>
+                <div class="step-label">4. Export Reports</div>
+            </div>
+        </div>
+
+        <!-- Notification Banner -->
+        <div id="notification" class="notification hidden">
+            <span id="notification-message"></span>
+            <button class="close-btn" onclick="closeNotification()">&times;</button>
+        </div>
+
+        <!-- Wizard Panels -->
+        <div class="panels-wrapper">
+            
+            <!-- PANEL 1: Configuration Details -->
+            <section class="panel active" id="panel-1">
+                <div class="panel-header">
+                    <h2><i class="fa-solid fa-id-card"></i> Student & Faculty Credentials</h2>
+                    <p>Provide details to fill the student credentials table and faculty signature sections automatically.</p>
+                </div>
+                <form id="config-form" class="grid-form">
+                    <div class="section-title">Student Information</div>
+                    <div class="form-group">
+                        <label for="student_name">Student Full Name</label>
+                        <input type="text" id="student_name" required placeholder="e.g. John Doe">
+                    </div>
+                    <div class="form-group">
+                        <label for="uid">Student UID</label>
+                        <input type="text" id="uid" required placeholder="e.g. 22BCS10001">
+                    </div>
+                    <div class="form-group">
+                        <label for="branch">Branch / Specialization</label>
+                        <input type="text" id="branch" required placeholder="e.g. Computer Science & Engineering">
+                    </div>
+                    <div class="form-group">
+                        <label for="section">Section</label>
+                        <input type="text" id="section" required placeholder="e.g. A">
+                    </div>
+                    <div class="form-group">
+                        <label for="year">Year</label>
+                        <input type="text" id="year" required placeholder="e.g. 2026">
+                    </div>
+                    <div class="form-group">
+                        <label for="term">Term / Semester</label>
+                        <input type="text" id="term" required placeholder="e.g. 6">
+                    </div>
+
+                    <div class="section-title">Faculty Information</div>
+                    <div class="form-group span-2">
+                        <label for="faculty_name">Faculty Guide Name</label>
+                        <input type="text" id="faculty_name" required placeholder="e.g. Dr. Jane Smith">
+                    </div>
+                    <div class="form-group">
+                        <label for="designation">Designation</label>
+                        <input type="text" id="designation" required placeholder="e.g. Associate Professor">
+                    </div>
+                    <div class="form-group">
+                        <label for="department">Department / School</label>
+                        <input type="text" id="department" required placeholder="e.g. Department of CSE">
+                    </div>
+
+                    <div class="section-title">Timeline & AI Layer</div>
+                    <div class="form-group">
+                        <label for="start_date">Week 1 Start Date (Monday)</label>
+                        <input type="date" id="start_date" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="gemini_api_key">Google Gemini API Key (Optional)</label>
+                        <input type="password" id="gemini_api_key" placeholder="Enter key for premium AI content improvement">
+                    </div>
+                    <div class="form-group">
+                        <label for="template_file">Select Internship Template</label>
+                        <select id="template_file" required>
+                            <option value="template 1.docx">Template 1 (Separate tables - 5 Days)</option>
+                            <option value="template 2.docx">Template 2 (Consolidated table - 6 Days)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-actions span-2">
+                        <button type="submit" class="btn btn-primary">Save & Continue <i class="fa-solid fa-arrow-right"></i></button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- PANEL 2: Natural Language History Input -->
+            <section class="panel" id="panel-2">
+                <div class="panel-header">
+                    <h2><i class="fa-solid fa-file-pen"></i> Paste Internship Weekly History</h2>
+                    <p>Paste your weekly activities in natural language. Week numbers are detected automatically.</p>
+                </div>
+                <div class="history-container">
+                    <textarea id="history-text" placeholder="Week 1&#10;Learned UI/UX fundamentals.&#10;Created wireframes in Figma.&#10;&#10;Week 2&#10;Learned HTML and CSS.&#10;Built responsive web pages."></textarea>
+                    <div class="input-tip">
+                        <i class="fa-solid fa-lightbulb"></i> Use labels like <strong>Week 1</strong>, <strong>Week 2</strong>, etc. to separate weekly content.
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" onclick="prevStep(1)"><i class="fa-solid fa-arrow-left"></i> Back</button>
+                    <button type="button" class="btn btn-primary" id="btn-parse">Parse History & Improve <i class="fa-solid fa-wand-magic-sparkles"></i></button>
+                </div>
+            </section>
+
+            <!-- PANEL 3: Review & Edit Mode -->
+            <section class="panel" id="panel-3">
+                <div class="panel-header">
+                    <h2><i class="fa-solid fa-clipboard-check"></i> Document Review Mode</h2>
+                    <p>Review the extracted tasks, used tools, and generated outcomes. Feel free to refine details before exporting.</p>
+                </div>
+
+                <!-- Week selector tabs -->
+                <div class="week-tabs-container">
+                    <div class="week-tabs" id="week-tabs-list">
+                        <!-- Filled dynamically -->
+                    </div>
+                </div>
+
+                <!-- Review Form for the selected week -->
+                <div class="review-box" id="review-box-content">
+                    <!-- Filled dynamically -->
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" onclick="prevStep(2)"><i class="fa-solid fa-arrow-left"></i> Back</button>
+                    <button type="button" class="btn btn-success" id="btn-generate">Generate and Review Layouts <i class="fa-solid fa-gears"></i></button>
+                </div>
+            </section>
+
+            <!-- PANEL 4: Export & Bulk Features -->
+            <section class="panel" id="panel-4">
+                <div class="panel-header">
+                    <h2><i class="fa-solid fa-circle-check"></i> Bulk Generation Successful!</h2>
+                    <p>All reports have been validated for layouts, margins, styles, and empty cells. Download your package below.</p>
+                </div>
+
+                <div class="export-success-card">
+                    <div class="pulse-icon"><i class="fa-solid fa-file-zipper"></i></div>
+                    <h3>Weekly Reports Bundle Ready</h3>
+                    <p>Formatted strictly matching Aurora University requirements.</p>
+                    <a href="#" id="download-zip-btn" class="btn btn-download"><i class="fa-solid fa-download"></i> Download ZIP Package</a>
+                </div>
+
+                <div class="qc-section">
+                    <h3><i class="fa-solid fa-shield-halved"></i> Quality Check Engine - Validation Report</h3>
+                    <div class="qc-reports-container" id="qc-reports-container">
+                        <!-- QC Reports filled dynamically -->
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" id="btn-restart"><i class="fa-solid fa-rotate-left"></i> Start New Session</button>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- Loading Spinner -->
+    <div id="loader" class="loader-overlay hidden">
+        <div class="loader-content">
+            <div class="spinner"></div>
+            <p id="loader-text">Processing data...</p>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
